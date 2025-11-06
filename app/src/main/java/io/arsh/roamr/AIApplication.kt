@@ -42,17 +42,9 @@ class AIApplication : Application() {
     }
 
     private suspend fun registerModels() {
-        // Ultra-light model for quick responses (119 MB)
         addModelFromURL(
-            url = "https://huggingface.co/prithivMLmods/SmolLM2-360M-GGUF/resolve/main/SmolLM2-360M.Q8_0.gguf",
-            name = "SmolLM2 360M Q8_0",
-            type = "LLM"
-        )
-
-        // Better quality model for general use (374 MB)
-        addModelFromURL(
-            url = "https://huggingface.co/Triangle104/Qwen2.5-0.5B-Instruct-Q6_K-GGUF/resolve/main/qwen2.5-0.5b-instruct-q6_k.gguf",
-            name = "Qwen 2.5 0.5B Instruct Q6_K",
+            url = "https://huggingface.co/bartowski/Llama-3.2-1B-Instruct-GGUF/resolve/main/Llama-3.2-1B-Instruct-Q6_K_L.gguf",
+            name = "Llama 3.2 1B Instruct Q6_K",
             type = "LLM"
         )
     }
