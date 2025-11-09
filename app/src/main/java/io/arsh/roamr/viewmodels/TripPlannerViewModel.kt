@@ -4,17 +4,11 @@ import android.util.Log
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.runanywhere.sdk.public.RunAnywhere
+import io.arsh.roamr.models.TripPlan
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
-
-data class TripPlan(
-    val destination: String,
-    val days: Int,
-    val plan: String,
-    val timestamp: Long = System.currentTimeMillis()
-)
 
 sealed class TripPlanState {
     object Idle : TripPlanState()

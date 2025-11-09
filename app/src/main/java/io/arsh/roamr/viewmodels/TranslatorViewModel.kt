@@ -12,7 +12,7 @@ import kotlinx.coroutines.launch
 sealed class TranslationState {
     object Idle : TranslationState()
     object Translating : TranslationState()
-    data class Success(val translatedText: String) : TranslationState()
+    data class Success(val translation: String) : TranslationState()
     data class Error(val message: String) : TranslationState()
 }
 

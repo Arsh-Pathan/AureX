@@ -6,6 +6,7 @@ import androidx.lifecycle.viewModelScope
 import com.runanywhere.sdk.models.ModelInfo
 import com.runanywhere.sdk.public.RunAnywhere
 import com.runanywhere.sdk.public.extensions.listAvailableModels
+import io.arsh.roamr.models.Message
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
