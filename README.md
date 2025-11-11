@@ -1,358 +1,324 @@
-# Roamr - Your Offline Travel Companion
+# Roamr 🌍
 
-**An intelligent, offline-first travel app powered by on-device AI**
+**Your AI-Powered Travel Companion**
 
-Roamr is a comprehensive travel companion app that works entirely offline, featuring on-device AI for translation, trip
-planning, and assistance. Never worry about internet connectivity while traveling abroad!
+Roamr is an intelligent Android travel companion app that helps you explore the world with confidence. Featuring offline
+maps, real-time translation, currency conversion, AI-powered travel assistance, and smart trip planning—all in one
+beautiful, modern interface.
 
-## Key Features
+> **🏆 Built for Vibestate 25 Hackathon**
+>
+> This app was created for the **Vibestate 25 Hackathon** to showcase the capabilities of
+> the [RunAnywhereAI SDK](https://runanywhere.ai/), a revolutionary new dependency for on-device AI model inference. Our
+> team, **Binary Battalions**, built Roamr to demonstrate how on-device AI can transform the travel experience while
+> maintaining privacy and offline functionality.
 
-### Offline AI Assistant
+---
 
-- **On-Device LLM**: Powered by RunAnywhere SDK with llama.cpp
-- **Auto-Download**: Automatically downloads and loads AI models on first use
-- **Real-time Streaming**: See AI responses token-by-token
-- **Zero Internet Required**: All AI processing happens on your device
-- **Privacy-First**: Your conversations never leave your phone
+## ✨ Features
 
-### AI-Powered Translation
+### 🤖 AI Travel Assistant
 
-- **Offline Translation**: Translate between 10+ languages without internet
-- **AI-Enhanced**: Uses on-device AI for natural, context-aware translations
-- **Multi-Language Support**: English, Spanish, French, German, Italian, Japanese, Chinese, Korean, Hindi, Arabic
-- **Country-Aware**: Automatically suggests destination language
-- **Bidirectional**: Easy language swap with one tap
+- **On-Device AI**: Powered by Llama 3.2 1B model for fast, private responses
+- **Contextual Help**: Get instant answers to travel questions without internet
+- **Smart Recommendations**: Personalized suggestions based on your destination
 
-### Offline Maps
+### 🗺️ Offline Maps
 
-- **OpenStreetMap Integration**: Full offline map functionality using OSMDroid
-- **Interactive Navigation**: Pinch to zoom, pan, and explore
-- **Location Markers**: Save and mark important locations
-- **Popular Destinations**: Pre-configured major cities worldwide
-- **Map/List Toggle**: Switch between map view and destination list
-- **No Data Usage**: Browse maps without consuming mobile data
+- **OSMDroid Integration**: Access detailed maps without internet connectivity
+- **Location Tracking**: Real-time positioning and navigation
+- **Destination Markers**: Pin and save important locations
 
-### AI Trip Planner
+### 🌐 Real-Time Translator
 
-- **Intelligent Itineraries**: Generate day-by-day trip plans with AI
-- **Customizable**: Specify days, interests, and budget level
-- **Detailed Plans**: Morning, afternoon, and evening activities
-- **Local Recommendations**: Attractions, food, transportation tips
-- **Cultural Insights**: Etiquette and customs for your destination
-- **Save Plans**: Bookmark and reuse your favorite itineraries
+- **Multi-Language Support**: Translate between multiple languages instantly
+- **Bidirectional Translation**: Easy language switching with a single tap
+- **Travel-Focused**: Optimized for common travel phrases and scenarios
 
-### Currency Converter
+### 💱 Currency Converter
 
-- **Real-Time Conversion**: Convert between 10+ major currencies
-- **Visual Design**: Beautiful, intuitive interface
-- **Quick Swap**: Flip currencies with one tap
-- **Major Currencies**: USD, EUR, GBP, JPY, INR, CNY, AUD, CAD, CHF, KRW
+- **Live Exchange Rates**: Real-time currency conversion
+- **Multi-Currency Support**: Support for major world currencies
+- **Offline Mode**: Access cached rates when offline
 
-### Emergency Assistance
+### 📅 Trip Planner
 
-- **SOS Mode**: Quick access to emergency services
-- **Local Numbers**: Police, ambulance, fire department contacts
-- **Location Sharing**: Share your live location with emergency contacts
-- **Embassy Contacts**: Direct access to your country's embassy
+- **Smart Itineraries**: AI-powered trip planning and suggestions
+- **Day-by-Day Planning**: Organize your activities by date
+- **Cultural Insights**: Get local tips and cultural information
 
-### Smart Features
+### 🎨 Beautiful UI/UX
 
-- **Cultural Tips**: Location-specific etiquette and customs
-- **Country Selection**: 40+ countries with flags and time zones
-- **Live Clock**: Real-time clock for your destination
-- **Modern UI**: Material Design 3 with beautiful gradients
-- **Dark Mode**: Automatic theme switching
+- **Material Design 3**: Modern, intuitive interface
+- **Dark/Light Theme**: Automatic theme switching based on system preferences
+- **Gradient Backgrounds**: Stunning visual design with smooth animations
+- **Lottie Animations**: Engaging micro-interactions throughout the app
 
-## Screenshots
+---
 
-[Add screenshots here showing various features]
+## 🛠️ Tech Stack
 
-## Getting Started
+### Core Technologies
+
+- **Language**: Kotlin
+- **UI Framework**: Jetpack Compose
+- **Architecture**: MVVM (Model-View-ViewModel)
+- **Navigation**: Jetpack Navigation Compose
+- **Async**: Kotlin Coroutines & Flow
+
+### AI & ML
+
+- **RunAnywhere SDK**: On-device AI inference
+- **Llama 3.2 1B**: Lightweight language model for travel assistance
+- **LlamaCpp**: Efficient C++ runtime for model execution
+
+### Libraries & Dependencies
+
+- **Maps**: OSMDroid (offline mapping)
+- **Networking**: Ktor, Retrofit, OkHttp
+- **Serialization**: Kotlin Serialization, Gson
+- **Animations**: Lottie
+- **Dependency Injection**: ViewModels with Compose integration
+- **Storage**: AndroidX Room, Security Crypto
+- **Background Tasks**: WorkManager
+
+### Android Components
+
+- **Min SDK**: 24 (Android 7.0)
+- **Target SDK**: 36
+- **Compile SDK**: 36
+
+---
+
+## 📱 Screenshots
+
+> Add your app screenshots here to showcase the UI
+
+---
+
+## 🚀 Getting Started
 
 ### Prerequisites
 
-- Android 7.0 (API 24) or higher
-- 2GB+ RAM (4GB recommended for AI features)
-- 500MB+ free storage for app and AI models
-- ARM64 device (arm64-v8a)
+- Android Studio Hedgehog or later
+- JDK 11 or higher
+- Android SDK API 24 or higher
+- Git
 
 ### Installation
 
-1. Clone the repository:
+1. **Clone the repository**
+   ```bash
+   git clone https://github.com/yourusername/Roamr.git
+   cd Roamr
+   ```
 
-```bash
-git clone https://github.com/yourusername/Roamr.git
-cd Roamr
-```
+2. **Open in Android Studio**
+    - Launch Android Studio
+    - Select "Open an existing project"
+    - Navigate to the cloned directory and open it
 
-2. Download the required AAR files and place them in `app/libs/`:
-    - [RunAnywhereKotlinSDK-release.aar](https://github.com/RunanywhereAI/runanywhere-sdks/releases/download/android/v0.1.2-alpha/RunAnywhereKotlinSDK-release-clean.aar)
-    - [runanywhere-llm-llamacpp-release.aar](https://github.com/RunanywhereAI/runanywhere-sdks/releases/download/android/v0.1.2-alpha/runanywhere-llm-llamacpp-release.aar)
+3. **Sync Gradle**
+    - Android Studio will automatically prompt you to sync
+    - Wait for dependencies to download
 
-3. Open the project in Android Studio
+4. **Add Required AAR Files**
 
-4. Sync Gradle and build the project
+   The app requires two AAR libraries in the `app/libs/` directory:
+    - `RunAnywhereKotlinSDK-release.aar`
+    - `runanywhere-llm-llamacpp-release.aar`
 
-5. Run on your device or emulator
+   Make sure these files are present before building.
 
-### First Launch
+5. **Build and Run**
+    - Connect your Android device or start an emulator
+    - Click the "Run" button or press `Shift + F10`
 
-On first launch, the app will:
+---
 
-1. Initialize the AI SDK
-2. Automatically download the smallest AI model (~119 MB)
-3. Load the model into memory
-4. You'll see download progress in the AI Helper screen
-
-**Note**: First-time model download requires internet. After that, everything works offline!
-
-## Architecture
-
-### Tech Stack
-
-- **Language**: Kotlin
-- **UI Framework**: Jetpack Compose (Material Design 3)
-- **AI Engine**: RunAnywhere SDK (llama.cpp)
-- **Maps**: OSMDroid (OpenStreetMap)
-- **Architecture**: MVVM with ViewModels
-- **Coroutines**: For async operations
-- **State Management**: StateFlow
-
-### Project Structure
+## 📂 Project Structure
 
 ```
-app/
-├── src/main/
-│   ├── java/io/arsh/roamr/
-│   │   ├── AIApplication.kt              # App initialization, SDK setup
-│   │   ├── MainActivity.kt               # Entry point
-│   │   ├── ui/
-│   │   │   ├── home/
-│   │   │   │   └── RoamrHomeScreen.kt   # All screens and composables
-│   │   │   └── theme/                    # App theming
-│   │   └── viewmodels/
-│   │       ├── AIViewModel.kt            # AI chat logic
-│   │       ├── TranslatorViewModel.kt    # Translation logic
-│   │       └── TripPlannerViewModel.kt   # Trip planning logic
-│   └── AndroidManifest.xml
-├── libs/
-│   ├── RunAnywhereKotlinSDK-release.aar
-│   └── runanywhere-llm-llamacpp-release.aar
-└── build.gradle.kts
+Roamr/
+├── app/
+│   ├── libs/                          # AAR dependencies
+│   ├── src/
+│   │   ├── main/
+│   │   │   ├── java/io/arsh/roamr/
+│   │   │   │   ├── models/           # Data models
+│   │   │   │   ├── navigation/       # Navigation setup
+│   │   │   │   ├── ui/
+│   │   │   │   │   ├── components/   # Reusable UI components
+│   │   │   │   │   ├── screens/      # App screens
+│   │   │   │   │   └── theme/        # Theme & styling
+│   │   │   │   ├── utils/            # Utility functions
+│   │   │   │   ├── viewmodels/       # ViewModels
+│   │   │   │   ├── AIApplication.kt  # Application class
+│   │   │   │   └── MainActivity.kt   # Main activity
+│   │   │   ├── res/                  # Resources
+│   │   │   └── AndroidManifest.xml
+│   │   ├── androidTest/              # Instrumented tests
+│   │   └── test/                     # Unit tests
+│   └── build.gradle.kts
+├── gradle/
+├── build.gradle.kts
+├── settings.gradle.kts
+└── README.md
 ```
 
-## AI Models
+---
 
-The app uses quantized LLM models optimized for mobile devices:
+## 🎯 Key Features Breakdown
 
-### Default Model
+### Home Screen
 
-- **SmolLM2 360M Q8_0** (119 MB)
-- Ultra-light, fast responses
-- Perfect for quick translations and queries
-- Auto-downloaded on first launch
+- Interactive 3D globe animation
+- Current destination card
+- Cultural tips and local insights
+- Quick access to AI assistant
+- Trip planning shortcuts
 
-### Optional Models
+### AI Helper
 
-- **Qwen 2.5 0.5B** (374 MB) - Better quality, balanced performance
-- Configure in `AIApplication.kt`
+- Conversational interface
+- Context-aware responses
+- Travel-specific knowledge
+- Offline capability
 
-### Model Features
+### Translator
 
-- Automatic CPU optimization (7 ARM64 variants)
-- Runtime feature detection
-- Efficient quantization (Q8, Q6_K)
-- Low memory footprint
-- No GPU required
+- Language pair selection
+- Instant translation
+- Swap languages feature
+- Clean, distraction-free UI
 
-## Usage Guide
+### Currency Converter
 
-### AI Chat Assistant
-
-1. Tap "AI Helper" in bottom navigation
-2. Wait for model to load (first time only)
-3. Type your question in the chat bar
-4. See AI response stream in real-time
-5. Ask follow-up questions naturally
-
-### Translation
-
-1. Go to "Translator" screen
-2. Select source and target languages
-3. Type or paste text to translate
-4. Tap "Translate with AI"
-5. View translation in bottom card
-6. Swap languages with middle button
-
-### Trip Planning
-
-1. Tap "Trip Planner" button on home screen
-2. Enter destination (or use selected country)
-3. Specify number of days
-4. Choose budget level (, , or )
-5. Add interests (optional)
-6. Tap "Generate AI Trip Plan"
-7. Review your detailed itinerary
-8. Save for later reference
+- Amount input with calculator
+- Currency selection dropdowns
+- Live conversion rates
+- Historical rate tracking
 
 ### Offline Maps
 
-1. Open "Map" from bottom navigation
-2. Toggle between Map View and List View
-3. Search for destinations
-4. Tap destinations to view on map
-5. Use + and - buttons to zoom
-6. Pan by dragging the map
-7. Download offline map tiles (optional)
+- Full map functionality without internet
+- Zoom and pan controls
+- Location markers
+- Destination search
 
-## Configuration
+### Trip Planner
 
-### Changing AI Models
+- Multi-destination itineraries
+- Daily activity planning
+- AI-generated suggestions
+- Save and share trips
 
-Edit `app/src/main/java/io/arsh/roamr/AIApplication.kt`:
+---
+
+## 🔧 Configuration
+
+### API Keys & Environment
+
+The app uses the RunAnywhere SDK with a development API key. For production:
+
+1. Get your API key from RunAnywhere
+2. Update `AIApplication.kt`:
+   ```kotlin
+   RunAnywhere.initialize(
+       context = this@AIApplication,
+       apiKey = "YOUR_API_KEY",
+       environment = SDKEnvironment.PRODUCTION
+   )
+   ```
+
+### Adding Models
+
+Customize the AI model in `AIApplication.kt`:
 
 ```kotlin
-private suspend fun registerModels() {
-    // Add your preferred model
-    addModelFromURL(
-        url = "https://huggingface.co/...",
-        name = "Model Name",
-        type = "LLM"
-    )
-}
+addModelFromURL(
+    url = "YOUR_MODEL_URL",
+    name = "Model Name",
+    type = "LLM"
+)
 ```
 
-### Customizing Countries
+---
 
-Edit the `allCountries` list in `RoamrHomeScreen.kt` to add or remove countries.
+## 🧪 Testing
 
-### Adjusting Map Tiles
-
-Modify `OSMMapView` in `RoamrHomeScreen.kt` to change tile sources or zoom levels.
-
-## Development
-
-### Building from Source
+### Run Unit Tests
 
 ```bash
-# Clone the repo
-git clone https://github.com/yourusername/Roamr.git
-
-# Navigate to project
-cd Roamr
-
-# Build debug APK
-./gradlew assembleDebug
-
-# Build release APK
-./gradlew assembleRelease
-
-# Install on connected device
-./gradlew installDebug
-```
-
-### Running Tests
-
-```bash
-# Unit tests
 ./gradlew test
+```
 
-# Instrumented tests
+### Run Instrumentation Tests
+
+```bash
 ./gradlew connectedAndroidTest
 ```
 
-## Dependencies
+---
 
-### Core
+## 🤝 Contributing
 
-- Jetpack Compose BOM 2025.10.01
-- Kotlin Coroutines 1.10.2
-- AndroidX Navigation Compose 2.7.7
-- Material Icons Extended
-
-### AI & Networking
-
-- RunAnywhere SDK 0.1.2-alpha
-- Ktor Client 3.0.3
-- OkHttp 4.12.0
-- Retrofit 2.11.0
-
-### Maps & UI
-
-- OSMDroid 6.1.18
-- Lottie Compose 6.1.0
-- AndroidX Security Crypto
-
-## Features Comparison
-
-| Feature       | Roamr | Google Translate | Google Maps | ChatGPT  |
-|---------------|-------|------------------|-------------|----------|
-| Works Offline |       |                  | Limited     |          |
-| On-Device AI  |       |                  |             |          |
-| Privacy-First |       |                  |             |          |
-| Trip Planning |       |                  | Limited     | (online) |
-| Translation   |       |                  |             | (online) |
-| Free Forever  |       |                  |             | Limited  |
-| No Tracking   |       |                  |             |          |
-
-## Privacy & Security
-
-- **All processing on-device**: AI models run locally
-- **No data collection**: We don't collect or transmit your data
-- **No accounts required**: Use immediately without sign-up
-- **Encrypted storage**: Secure local data storage
-- **No tracking**: Zero analytics or tracking SDKs (in production mode)
-
-## Roadmap
-
-- [ ] Voice input for translations
-- [ ] More AI models (1B, 1.5B variants)
-- [ ] Offline voice synthesis
-- [ ] Custom location bookmarks
-- [ ] Weather information (offline)
-- [ ] Packing list generator
-- [ ] Budget tracker
-- [ ] Photo translator (OCR)
-- [ ] Offline phrase book
-- [ ] Multi-trip comparison
-
-## Contributing
-
-Contributions are welcome! Please feel free to submit a Pull Request.
+Contributions are welcome! Please follow these steps:
 
 1. Fork the repository
-2. Create your feature branch (`git checkout -b feature/AmazingFeature`)
+2. Create a feature branch (`git checkout -b feature/AmazingFeature`)
 3. Commit your changes (`git commit -m 'Add some AmazingFeature'`)
 4. Push to the branch (`git push origin feature/AmazingFeature`)
 5. Open a Pull Request
 
-## License
+---
+
+## 📄 License
 
 This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
 
-## Acknowledgments
+---
 
-- [RunAnywhere AI](https://github.com/RunanywhereAI) for the amazing on-device AI SDK
-- [OSMDroid](https://github.com/osmdroid/osmdroid) for offline maps
-- [OpenStreetMap](https://www.openstreetmap.org) for map data
-- [Llama.cpp](https://github.com/ggerganov/llama.cpp) for efficient LLM inference
-- [Material Design](https://m3.material.io/) for beautiful UI components
+## 👥 Contributors
 
-## Support
+This project was built by **Team Binary Battalions** for the Vibestate 25 Hackathon:
 
-- [Report a Bug](https://github.com/yourusername/Roamr/issues)
-- [Request a Feature](https://github.com/yourusername/Roamr/issues)
-- Email: support@roamr.app
-- Website: [roamr.app](https://roamr.app)
+1. **Arsh** - Lead Developer & AI Integration
+2. **Shreeshant** - UI/UX Design & Frontend Development
+3. **Krushna** - Quality Control and Video Documentation
+4. **Aaryan** - Team Lead and Backend Development
 
-## Performance Tips
+---
 
-1. **First Launch**: Download models on WiFi (119 MB)
-2. **Memory**: Close other apps when using AI features
-3. **Battery**: AI processing uses more battery, but runs locally (no network drain)
-4. **Storage**: Keep 1GB free for model caching and map tiles
-5. **Device**: Best experience on devices with 4GB+ RAM
+## 🙏 Acknowledgments
 
-**Made with for travelers who value privacy and offline functionality**
+- **[Vibestate 25 Hackathon](https://vibestate.com/)** for organizing this amazing event and inspiring innovation
+- **[RunAnywhereAI SDK](https://runanywhere.ai/)** for providing the powerful on-device AI infrastructure that makes
+  this app possible
+- [OSMDroid](https://github.com/osmdroid/osmdroid) for offline mapping
+- [Lottie](https://airbnb.design/lottie/) for beautiful animations
+- [Material Design](https://m3.material.io/) for design guidelines
+- [Llama Models](https://huggingface.co/meta-llama) for AI language models
 
-*Travel anywhere, stay connected offline!* 
+---
+
+## 📧 Support
+
+For questions or support, please open an issue on GitHub or contact the maintainer.
+
+---
+
+## 🗺️ Roadmap
+
+- [ ] Add more language support
+- [ ] Implement voice translation
+- [ ] Add weather forecasts
+- [ ] Social features (share trips)
+- [ ] Integration with booking services
+- [ ] Augmented reality features
+- [ ] More AI models support
+- [ ] iOS version
+
+---
+
+**Made with ❤️ for travelers around the world**
