@@ -21,7 +21,6 @@ fun OSMMapView(
     AndroidView(
         modifier = modifier,
         factory = { ctx ->
-            // Ensure context is initialized for osmdroid
             Configuration.getInstance().load(ctx, ctx.getSharedPreferences("osmdroid", 0))
             val mapView = MapView(ctx)
             mapView.setMultiTouchControls(true)
@@ -30,7 +29,6 @@ fun OSMMapView(
             mapView.minZoomLevel = 3.0
             mapView.maxZoomLevel = 20.0
 
-            // Add marker for selected location
             val marker = Marker(mapView).apply {
                 position = selectedLocation ?: initialLocation
                 setAnchor(Marker.ANCHOR_CENTER, Marker.ANCHOR_BOTTOM)
@@ -41,7 +39,6 @@ fun OSMMapView(
         },
         update = { mapView ->
             mapView.controller.setCenter(selectedLocation ?: initialLocation)
-            // Move marker if needed
             mapView.overlays.filterIsInstance<Marker>().forEach {
                 it.position = selectedLocation ?: initialLocation
             }

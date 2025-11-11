@@ -24,7 +24,6 @@ import io.arsh.roamr.viewmodels.TripPlannerViewModel
 fun TripPlannerScreen(
     sharedViewModel: SharedViewModel,
     tripPlannerViewModel: TripPlannerViewModel,
-    navController: NavController
 ) {
     var destination by remember { mutableStateOf("") }
     var days by remember { mutableStateOf("") }
@@ -90,7 +89,6 @@ fun TripPlannerScreen(
                 )
                 Spacer(Modifier.height(10.dp))
 
-                // Budget selector
                 Text(
                     "Budget Level",
                     style = MaterialTheme.typography.labelMedium,
@@ -102,7 +100,7 @@ fun TripPlannerScreen(
                     modifier = Modifier.fillMaxWidth(),
                     horizontalArrangement = Arrangement.spacedBy(8.dp)
                 ) {
-                    listOf("budget" to "💰", "moderate" to "💰💰", "luxury" to "💰💰💰").forEach { (level, emoji) ->
+                    listOf("budget" to "Low", "moderate" to "Moderate", "luxury" to "High").forEach { (level, emoji) ->
                         FilterChip(
                             selected = budget == level,
                             onClick = { budget = level },
@@ -170,7 +168,6 @@ fun TripPlannerScreen(
             }
         }
 
-        // Show error if any
         if (planState is TripPlanState.Error) {
             Card(
                 modifier = Modifier.fillMaxWidth(),
@@ -188,7 +185,6 @@ fun TripPlannerScreen(
             }
         }
 
-        // Show plan if generated
         if (currentPlan != null) {
             Spacer(Modifier.height(6.dp))
             Card(

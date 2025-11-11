@@ -46,7 +46,6 @@ fun AiHelperScreen(focusRequester: FocusRequester, aiViewModel: AIViewModel) {
             .fillMaxSize()
             .background(MaterialTheme.colorScheme.background)
     ) {
-        // Enhanced status bar for AI state
         when (aiState) {
             is AIState.InitializingModel -> {
                 Card(
@@ -109,7 +108,7 @@ fun AiHelperScreen(focusRequester: FocusRequester, aiViewModel: AIViewModel) {
                         ) {
                             Column(modifier = Modifier.weight(1f)) {
                                 Text(
-                                    "📥 Downloading AI Model",
+                                    "Downloading AI Model",
                                     style = MaterialTheme.typography.titleSmall,
                                     fontWeight = FontWeight.Bold,
                                     color = MaterialTheme.colorScheme.onTertiaryContainer
@@ -153,7 +152,7 @@ fun AiHelperScreen(focusRequester: FocusRequester, aiViewModel: AIViewModel) {
                                 color = MaterialTheme.colorScheme.onTertiaryContainer.copy(alpha = 0.7f)
                             )
                             Text(
-                                "~119 MB",
+                                "~1 GB",
                                 style = MaterialTheme.typography.bodySmall,
                                 fontWeight = FontWeight.Medium,
                                 color = MaterialTheme.colorScheme.onTertiaryContainer.copy(alpha = 0.7f)
@@ -185,7 +184,7 @@ fun AiHelperScreen(focusRequester: FocusRequester, aiViewModel: AIViewModel) {
                         Spacer(Modifier.width(12.dp))
                         Column(modifier = Modifier.weight(1f)) {
                             Text(
-                                "🧠 Loading AI Into Memory",
+                                "Loading AI Into Memory...",
                                 style = MaterialTheme.typography.titleSmall,
                                 fontWeight = FontWeight.SemiBold,
                                 color = MaterialTheme.colorScheme.onSecondaryContainer
@@ -222,7 +221,7 @@ fun AiHelperScreen(focusRequester: FocusRequester, aiViewModel: AIViewModel) {
                         )
                         Spacer(Modifier.width(8.dp))
                         Text(
-                            "✓ AI Ready - Works Completely Offline!",
+                            "AI Ready - Works Completely Offline!",
                             style = MaterialTheme.typography.bodyMedium,
                             fontWeight = FontWeight.SemiBold,
                             color = Color(0xFF10B981)
@@ -252,7 +251,7 @@ fun AiHelperScreen(focusRequester: FocusRequester, aiViewModel: AIViewModel) {
                         )
                         Spacer(Modifier.width(8.dp))
                         Text(
-                            "🤔 Thinking...",
+                            "Thinking...",
                             style = MaterialTheme.typography.bodyMedium,
                             fontWeight = FontWeight.Medium,
                             color = MaterialTheme.colorScheme.onPrimaryContainer
@@ -325,7 +324,6 @@ fun AiHelperScreen(focusRequester: FocusRequester, aiViewModel: AIViewModel) {
                             verticalArrangement = Arrangement.Center,
                             modifier = Modifier.padding(top = 40.dp)
                         ) {
-                            // Animated AI icon
                             Box(
                                 modifier = Modifier
                                     .size(80.dp)
@@ -394,8 +392,6 @@ fun AiHelperScreen(focusRequester: FocusRequester, aiViewModel: AIViewModel) {
                 }
             }
         }
-
-        // Fixed bottom input bar
         Surface(
             modifier = Modifier.fillMaxWidth(),
             shadowElevation = 8.dp,

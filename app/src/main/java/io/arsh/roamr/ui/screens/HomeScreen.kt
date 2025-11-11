@@ -30,19 +30,15 @@ fun HomeScreen(navController: NavController, vm: SharedViewModel, focusRequester
     val selectedCountry by vm.selectedCountry.collectAsState()
     val scrollState = rememberScrollState()
 
-    // Greeting based on time
     val greeting = remember { getGreeting() }
 
-    // Cultural tips based on country
     val culturalTip = remember(selectedCountry.name) {
         getCulturalTip(selectedCountry.name)
     }
 
-    // Layered background + scrollable content
     Box(
         modifier = Modifier.fillMaxSize()
     ) {
-        // Background Layer: Persistent Globe Animation
         InteractiveGlobe(
             modifier = Modifier
                 .fillMaxWidth()
@@ -53,17 +49,14 @@ fun HomeScreen(navController: NavController, vm: SharedViewModel, focusRequester
             isScrolling = scrollState.isScrollInProgress
         )
 
-        // Foreground Layer: Scrollable Content with Semi-Transparent Background
         Column(
             modifier = Modifier
                 .fillMaxSize()
                 .verticalScroll(scrollState)
                 .zIndex(1f)
         ) {
-            // Top spacer to push content below the globe
             Spacer(modifier = Modifier.height(312.dp))
 
-            // Semi-transparent content area
             Column(
                 modifier = Modifier
                     .fillMaxWidth()
@@ -73,7 +66,6 @@ fun HomeScreen(navController: NavController, vm: SharedViewModel, focusRequester
                     .padding(top = 20.dp)
                     .padding(horizontal = 16.dp)
             ) {
-                // Greeting
                 Text(
                     text = greeting,
                     style = MaterialTheme.typography.titleLarge,
@@ -84,7 +76,6 @@ fun HomeScreen(navController: NavController, vm: SharedViewModel, focusRequester
 
                 Spacer(modifier = Modifier.height(16.dp))
 
-                // Destination Card
                 DestinationCard(
                     selectedCountry,
                     onClick = { navigateToScreen(navController, Screen.CountrySelection.route) }
@@ -92,12 +83,10 @@ fun HomeScreen(navController: NavController, vm: SharedViewModel, focusRequester
 
                 Spacer(modifier = Modifier.height(16.dp))
 
-                // Cultural Tip Card
                 CulturalTipCard(culturalTip)
 
                 Spacer(modifier = Modifier.height(20.dp))
 
-                // Ask AI Anything Bar
                 AskAiAnythingBar {
                     navigateToScreen(navController, Screen.AiHelper.route)
                     MainScope().launch {
@@ -108,14 +97,12 @@ fun HomeScreen(navController: NavController, vm: SharedViewModel, focusRequester
 
                 Spacer(modifier = Modifier.height(20.dp))
 
-                // Plan New Trip Button
                 PlanNewTripButton(
                     onClick = { navigateToScreen(navController, Screen.CountrySelection.route) }
                 )
 
                 Spacer(modifier = Modifier.height(12.dp))
 
-                // AI Trip Planner Button
                 TripPlannerButton(
                     onClick = { navigateToScreen(navController, Screen.TripPlanner.route) }
                 )

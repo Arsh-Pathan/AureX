@@ -61,22 +61,19 @@ class AIViewModel : ViewModel() {
                 _aiState.value = AIState.InitializingModel
                 _statusMessage.value = "Initializing AI system..."
 
-                delay(500) // Wait for SDK to fully initialize
+                delay(500)
                 
-                // Load available models
                 Log.i(TAG, "Loading available models...")
                 val models = listAvailableModels()
                 _availableModels.value = models
                 Log.i(TAG, "Found ${models.size} models")
                 
-                // Try to load a downloaded model or download one
                 val downloadedModel = models.firstOrNull { it.isDownloaded }
                 if (downloadedModel != null) {
                     Log.i(TAG, "Found downloaded model: ${downloadedModel.name}")
                     _statusMessage.value = "Loading existing model..."
                     loadModel(downloadedModel.id)
                 } else {
-                    // Auto-download the first available model
                     val firstModel = models.firstOrNull()
                     if (firstModel != null) {
                         Log.i(TAG, "No downloaded models found. Starting download of: ${firstModel.name}")
@@ -149,16 +146,14 @@ class AIViewModel : ViewModel() {
 
         Log.d(TAG, "User message: ${text.take(50)}...")
 
-        // Add user message
         _messages.value = _messages.value + Message(text, isUser = true)
         
-        // Check if model is ready
         if (!isModelLoaded) {
             Log.w(TAG, "Message sent but model not ready")
-            _messages.value = _messages.value + Message(
-                "AI is still initializing. Please wait...",
-                isUser = false
-            )
+            _messages.value += Message(
+                            "AI is still initializing. Please wait...",
+                            isUser = false
+                        )
             return
         }
         
@@ -178,14 +173,11 @@ class AIViewModel : ViewModel() {
                         Log.d(TAG, "Generated $tokenCount tokens...")
                     }
 
-                    // Update or create assistant message
                     val currentMessages = _messages.value.toMutableList()
                     if (currentMessages.lastOrNull()?.isUser == false) {
-                        // Update existing assistant message
-                        currentMessages[currentMessages.lastIndex] = 
+                        currentMessages[currentMessages.lastIndex] =
                             Message(assistantResponse, isUser = false)
                     } else {
-                        // Create new assistant message
                         currentMessages.add(Message(assistantResponse, isUser = false))
                     }
                     _messages.value = currentMessages
@@ -205,30 +197,7 @@ class AIViewModel : ViewModel() {
             }
         }
     }
-    
-    fun generateResponse(prompt: String, onComplete: (String) -> Unit) {
-        if (!isModelLoaded) {
-            Log.w(TAG, "Generate response called but model not ready")
-            onComplete("AI is still initializing. Please wait...")
-            return
-        }
-        
-        viewModelScope.launch {
-            try {
-                Log.i(TAG, "Generating response for prompt: ${prompt.take(50)}...")
-                var response = ""
-                RunAnywhere.generateStream(prompt).collect { token ->
-                    response += token
-                }
-                Log.i(TAG, "Response generation complete")
-                onComplete(response)
-            } catch (e: Exception) {
-                Log.e(TAG, "Generation error: ${e.message}", e)
-                onComplete("Error: ${e.message}")
-            }
-        }
-    }
-    
+
     fun cancelGeneration() {
         Log.i(TAG, "Cancelling generation...")
         generationJob?.cancel()
@@ -238,12 +207,7 @@ class AIViewModel : ViewModel() {
             _statusMessage.value = "AI Ready"
         }
     }
-    
-    fun clearMessages() {
-        Log.i(TAG, "Clearing chat history")
-        _messages.value = emptyList()
-    }
-    
+
     fun retryInitialization() {
         Log.i(TAG, "Retrying initialization...")
         initializeAI()

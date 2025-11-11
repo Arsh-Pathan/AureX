@@ -94,8 +94,4 @@ Itinerary:
         _savedPlans.value = _savedPlans.value + plan
     }
 
-    fun clearCurrentPlan() {
-        _currentPlan.value = null
-        _planState.value = TripPlanState.Idle
-    }
 }

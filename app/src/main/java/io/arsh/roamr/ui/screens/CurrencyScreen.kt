@@ -19,8 +19,8 @@ import io.arsh.roamr.utils.currencyOptions
 
 @Composable
 fun CurrencyScreen() {
-    var fromAmount by remember { mutableStateOf("") }
-    var toAmount by remember { mutableStateOf("") }
+    var fromAmountInput by remember { mutableStateOf("") }
+    var toAmountOutput by remember { mutableStateOf("") }
 
     var fromCurrency by remember { mutableStateOf("USD 🇺🇸") }
     var toCurrency by remember { mutableStateOf("EUR 🇪🇺") }
@@ -32,7 +32,6 @@ fun CurrencyScreen() {
             .padding(16.dp),
         verticalArrangement = Arrangement.spacedBy(16.dp)
     ) {
-        // Title
         Text(
             text = "Currency Converter",
             style = MaterialTheme.typography.headlineSmall,
@@ -41,13 +40,11 @@ fun CurrencyScreen() {
             modifier = Modifier.padding(vertical = 8.dp)
         )
 
-        // From Currency Card
+        // From input card
         Card(
             modifier = Modifier.fillMaxWidth(),
             shape = RoundedCornerShape(18.dp),
-            colors = CardDefaults.cardColors(
-                containerColor = MaterialTheme.colorScheme.surface
-            ),
+            colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
             elevation = CardDefaults.cardElevation(defaultElevation = 2.dp)
         ) {
             Column(
@@ -71,21 +68,39 @@ fun CurrencyScreen() {
                     CurrencyDropdown(
                         options = currencyOptions,
                         selected = fromCurrency,
-                        onSelect = { fromCurrency = it }
+                        onSelect = { newFrom ->
+                            fromCurrency = newFrom
+                            // Recalculate when currency changes and we have input
+                            val amt = fromAmountInput.toDoubleOrNull()
+                            if (amt != null) {
+                                toAmountOutput = convertCurrency(
+                                    amount = amt,
+                                    from = fromCurrency,
+                                    to = toCurrency,
+                                    rates = defaultRates
+                                ).let { "%.2f".format(it) }
+                            }
+                        }
                     )
 
                     Spacer(Modifier.width(12.dp))
 
                     OutlinedTextField(
-                        value = fromAmount,
-                        onValueChange = {
-                            if (it.isEmpty() || it.matches(Regex("^\\d*\\.?\\d*$"))) {
-                                fromAmount = it
-                                // Simulate conversion
-                                if (it.isNotEmpty()) {
-                                    toAmount = (it.toDoubleOrNull()?.times(0.85) ?: 0.0).toString()
+                        value = fromAmountInput,
+                        onValueChange = { input ->
+                            if (input.isEmpty() || input.matches(Regex("^\\d*\\.?\\d*\$"))) {
+                                fromAmountInput = input
+                                val amt = input.toDoubleOrNull()
+                                if (amt != null) {
+                                    val result = convertCurrency(
+                                        amount = amt,
+                                        from = fromCurrency,
+                                        to = toCurrency,
+                                        rates = defaultRates
+                                    )
+                                    toAmountOutput = "%.2f".format(result)
                                 } else {
-                                    toAmount = ""
+                                    toAmountOutput = ""
                                 }
                             }
                         },
@@ -106,26 +121,40 @@ fun CurrencyScreen() {
             }
         }
 
-        // Swap Button
+        // Swap button
         Box(
             modifier = Modifier.fillMaxWidth(),
             contentAlignment = Alignment.Center
         ) {
             IconButton(
                 onClick = {
-                    val temp = fromCurrency
+                    // Swap currencies
+                    val oldFromCurrency = fromCurrency
                     fromCurrency = toCurrency
-                    toCurrency = temp
-                    val tempAmount = fromAmount
-                    fromAmount = toAmount
-                    toAmount = tempAmount
+                    toCurrency = oldFromCurrency
+
+                    // Swap amounts: swap input and output but adjusting because logic changed
+                    val oldFromAmt = fromAmountInput
+                    // The current toAmountOutput corresponds to old conversion: treat as new input
+                    fromAmountInput = toAmountOutput.ifBlank { "" }
+                    // Recompute to output
+                    val amt = fromAmountInput.toDoubleOrNull()
+                    toAmountOutput = if (amt != null) {
+                        "%.2f".format(
+                            convertCurrency(
+                                amount = amt,
+                                from = fromCurrency,
+                                to = toCurrency,
+                                rates = defaultRates
+                            )
+                        )
+                    } else {
+                        ""
+                    }
                 },
                 modifier = Modifier
                     .size(48.dp)
-                    .background(
-                        MaterialTheme.colorScheme.primaryContainer,
-                        CircleShape
-                    )
+                    .background(MaterialTheme.colorScheme.primaryContainer, CircleShape)
             ) {
                 Icon(
                     imageVector = Icons.Filled.SwapVert,
@@ -136,13 +165,11 @@ fun CurrencyScreen() {
             }
         }
 
-        // To Currency Card
+        // To output card
         Card(
             modifier = Modifier.fillMaxWidth(),
             shape = RoundedCornerShape(18.dp),
-            colors = CardDefaults.cardColors(
-                containerColor = MaterialTheme.colorScheme.surface
-            ),
+            colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
             elevation = CardDefaults.cardElevation(defaultElevation = 2.dp)
         ) {
             Column(
@@ -166,7 +193,19 @@ fun CurrencyScreen() {
                     CurrencyDropdown(
                         options = currencyOptions,
                         selected = toCurrency,
-                        onSelect = { toCurrency = it }
+                        onSelect = { newTo ->
+                            toCurrency = newTo
+                            // Recalculate when currency changes and we have input
+                            val amt = fromAmountInput.toDoubleOrNull()
+                            if (amt != null) {
+                                toAmountOutput = convertCurrency(
+                                    amount = amt,
+                                    from = fromCurrency,
+                                    to = toCurrency,
+                                    rates = defaultRates
+                                ).let { "%.2f".format(it) }
+                            }
+                        }
                     )
 
                     Spacer(Modifier.width(12.dp))
@@ -183,9 +222,7 @@ fun CurrencyScreen() {
                         contentAlignment = Alignment.CenterStart
                     ) {
                         Text(
-                            text = if (toAmount.isNotEmpty()) "%.2f".format(
-                                toAmount.toDoubleOrNull() ?: 0.0
-                            ) else "0.00",
+                            text = toAmountOutput.ifEmpty { "0.00" },
                             style = MaterialTheme.typography.titleLarge.copy(
                                 fontSize = 20.sp,
                                 fontWeight = FontWeight.SemiBold,
@@ -196,14 +233,10 @@ fun CurrencyScreen() {
                 }
             }
         }
-
-        // Info Card
         Card(
             modifier = Modifier.fillMaxWidth(),
             shape = RoundedCornerShape(16.dp),
-            colors = CardDefaults.cardColors(
-                containerColor = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.5f)
-            )
+            colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.5f))
         ) {
             Row(
                 modifier = Modifier
@@ -219,7 +252,7 @@ fun CurrencyScreen() {
                 )
                 Spacer(Modifier.width(12.dp))
                 Text(
-                    "Exchange rates update in real-time",
+                    "Exchange rates are approximate based on default static data",
                     style = MaterialTheme.typography.bodyMedium,
                     fontSize = 13.sp,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
@@ -230,3 +263,26 @@ fun CurrencyScreen() {
         Spacer(Modifier.weight(1f))
     }
 }
+
+fun convertCurrency(amount: Double, from: String, to: String, rates: Map<String, Double>): Double {
+    val fromRate = rates[from] ?: error("Rate not found for $from")
+    val toRate = rates[to] ?: error("Rate not found for $to")
+    val amountInBase = amount / fromRate
+    return amountInBase * toRate
+}
+private val defaultRates = mapOf(
+    "USD 🇺🇸" to 1.0,
+    "EUR 🇪🇺" to 0.85,
+    "INR 🇮🇳" to 88.3,
+    "GBP 🇬🇧" to 0.78,
+    "JPY 🇯🇵" to 154.2,
+    "CAD 🇨🇦" to 1.40,
+    "AUD 🇦🇺" to 1.52,
+    "CHF 🇨🇭" to 0.87,
+    "CNY 🇨🇳" to 7.28,
+    "KRW 🇰🇷" to 1360.0,
+    "AED 🇦🇪" to 3.67,
+    "SGD 🇸🇬" to 1.35,
+    "ZAR 🇿🇦" to 18.8,
+    "BRL 🇧🇷" to 5.45
+)

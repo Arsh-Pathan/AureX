@@ -22,14 +22,9 @@ class TranslatorViewModel : ViewModel() {
     val translationState: StateFlow<TranslationState> = _translationState.asStateFlow()
 
     private val _fromText = MutableStateFlow("")
-    val fromText: StateFlow<String> = _fromText.asStateFlow()
 
     private val _translatedText = MutableStateFlow("")
     val translatedText: StateFlow<String> = _translatedText.asStateFlow()
-
-    fun updateFromText(text: String) {
-        _fromText.value = text
-    }
 
     fun translate(text: String, fromLanguage: String, toLanguage: String) {
         if (text.isBlank()) {

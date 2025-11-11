@@ -55,14 +55,11 @@ fun RoamrApp() {
             composable(Screen.AiHelper.route) {
                 AiHelperScreen(focusRequester, aiViewModel)
             }
-            composable(Screen.LostMode.route) {
-                LostModeScreen()
-            }
             composable(Screen.CountrySelection.route) {
                 CountrySelectionScreen(navController, sharedViewModel)
             }
             composable(Screen.TripPlanner.route) {
-                TripPlannerScreen(sharedViewModel, tripPlannerViewModel, navController)
+                TripPlannerScreen(sharedViewModel, tripPlannerViewModel)
             }
         }
     }

@@ -14,7 +14,6 @@ fun InteractiveGlobe(
     modifier: Modifier = Modifier,
     isScrolling: Boolean = false
 ) {
-    // Lottie setup
     val composition by rememberLottieComposition(LottieCompositionSpec.Asset("earth_animation.json"))
     val progress by animateLottieCompositionAsState(
         composition = composition,
@@ -23,7 +22,6 @@ fun InteractiveGlobe(
         iterations = LottieConstants.IterateForever
     )
 
-    // Full globe with subtle vertical crop for panoramic effect
     Box(
         modifier = modifier,
         contentAlignment = Alignment.Center
@@ -34,7 +32,7 @@ fun InteractiveGlobe(
             modifier = Modifier
                 .fillMaxSize()
                 .scale(1.4f)
-                .padding(vertical = 0.dp) // Subtle crop at top & bottom for panoramic balance
+                .padding(vertical = 0.dp)
         )
     }
 }

@@ -14,25 +14,25 @@ fun RoamrTopAppBar() {
     Surface(
         modifier = Modifier.fillMaxWidth(),
         shadowElevation = 3.dp,
-        color = MaterialTheme.colorScheme.surface
+        color = MaterialTheme.colorScheme.background
     ) {
         Column(
             modifier = Modifier
                 .fillMaxWidth()
                 .statusBarsPadding()
-                .padding(top = 8.dp, bottom = 8.dp)
+                .padding(top = 6.dp, bottom = 6.dp)
         ) {
             Box(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .height(40.dp),
+                    .height(20.dp),
                 contentAlignment = Alignment.Center
             ) {
                 Text(
                     text = "Roamr",
                     style = MaterialTheme.typography.titleLarge,
                     fontWeight = FontWeight.Bold,
-                    fontSize = 20.sp,
+                    fontSize = 18.sp,
                     color = MaterialTheme.colorScheme.primary
                 )
             }

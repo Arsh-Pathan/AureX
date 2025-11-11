@@ -45,7 +45,6 @@ fun TranslatorScreen(vm: SharedViewModel, translatorViewModel: TranslatorViewMod
             .padding(16.dp),
         verticalArrangement = Arrangement.spacedBy(16.dp)
     ) {
-        // Language selector row
         Row(
             modifier = Modifier.fillMaxWidth(),
             verticalAlignment = Alignment.CenterVertically,
@@ -62,8 +61,6 @@ fun TranslatorScreen(vm: SharedViewModel, translatorViewModel: TranslatorViewMod
                     val temp = fromLang
                     fromLang = toLang
                     toLang = temp
-                    // Also swap the text
-                    val tempText = fromText
                     fromText = translatedText
                     translatorViewModel.clearTranslation()
                 }
@@ -83,7 +80,6 @@ fun TranslatorScreen(vm: SharedViewModel, translatorViewModel: TranslatorViewMod
             )
         }
 
-        // Input text card
         Card(
             modifier = Modifier
                 .fillMaxWidth()
@@ -122,7 +118,6 @@ fun TranslatorScreen(vm: SharedViewModel, translatorViewModel: TranslatorViewMod
             )
         }
 
-        // Translate button
         Button(
             onClick = {
                 translatorViewModel.translate(fromText, fromLang, toLang)
@@ -155,7 +150,6 @@ fun TranslatorScreen(vm: SharedViewModel, translatorViewModel: TranslatorViewMod
             }
         }
 
-        // Output text card
         Card(
             modifier = Modifier
                 .fillMaxWidth()
