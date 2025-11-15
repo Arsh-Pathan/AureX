@@ -1,12 +1,11 @@
 import React, { useState, useEffect } from "react";
-import { ScrollView, StyleSheet, Text, View, TouchableOpacity, Alert, Platform } from "react-native";
+import { ScrollView, StyleSheet, Text, View, TouchableOpacity, Alert } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { PieChart } from "react-native-gifted-charts";
 import { Ionicons } from '@expo/vector-icons';
-import { useTheme, Theme } from '../../theme/ThemeContext';
+import { useTheme, Theme } from '@/theme/ThemeContext';
 import { useRouter } from "expo-router";
 
-// --- Type Definitions for Data ---
 interface AttendanceItem {
     subject: string;
     attended: number;
@@ -184,7 +183,7 @@ const StudentDashboard: React.FC = () => {
                 <View style={styles.gridContainer}>
                     {/* --- Today's Schedule (Updated) --- */}
                     <View style={[styles.gridItem, styles.gridItemLarge]}>
-                        <Text style={styles.gridTitle}>Today's Live Schedule</Text>
+                        <Text style={styles.gridTitle}>Today&#39;s Live Schedule</Text>
                         {liveTimetable.map((item, index) => (
                             <View style={[styles.scheduleItem, index === liveTimetable.length - 1 && { borderBottomWidth: 0 }]} key={item.subject}>
                                 <View style={[styles.scheduleTimeContainer, item.isCurrent && styles.scheduleTimeContainerCurrent]}>

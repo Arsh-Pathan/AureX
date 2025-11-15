@@ -3,7 +3,7 @@ import React from "react";
 import { StyleSheet, Text, TouchableOpacity, View, ScrollView, Switch, ViewStyle, TextStyle } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { Ionicons } from '@expo/vector-icons';
-import { useTheme, Theme } from '../../theme/ThemeContext';
+import { useTheme, Theme } from '@/theme/ThemeContext';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 
 interface MenuItemProps {

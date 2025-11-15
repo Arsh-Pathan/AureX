@@ -36,7 +36,7 @@ const ClassInfoForm = ({ onSessionStart }: { onSessionStart: (info: ClassInfo) =
   return (
     <View style={formStyles.formContainer}>
       <Text style={formStyles.formTitle}>Set Up New Session</Text>
-      <Text style={formStyles.formSubtitle}>Enter the details for today's class.</Text>
+      <Text style={formStyles.formSubtitle}>Enter the details for today&#39;s class.</Text>
       <View style={formStyles.inputContainer}><Ionicons name="book-outline" size={22} color="#94A3B8" style={formStyles.inputIcon} /><TextInput style={formStyles.input} placeholder="Subject Name (e.g., Physics 101)" placeholderTextColor="#94A3B8" value={subject} onChangeText={setSubject} /></View>
       <View style={formStyles.inputContainer}><Ionicons name="location-outline" size={22} color="#94A3B8" style={formStyles.inputIcon} /><TextInput style={formStyles.input} placeholder="Room / Bench Number" placeholderTextColor="#94A3B8" value={room} onChangeText={setRoom} /></View>
       <View style={formStyles.inputContainer}><Ionicons name="time-outline" size={22} color="#94A3B8" style={formStyles.inputIcon} /><TextInput style={formStyles.input} placeholder="Class Time (e.g., 10:00 AM)" placeholderTextColor="#94A3B8" value={time} onChangeText={setTime} /></View>

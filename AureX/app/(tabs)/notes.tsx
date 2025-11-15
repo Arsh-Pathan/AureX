@@ -43,7 +43,6 @@ const initialNotes = [
 
 
 export default function NotesScreen(): JSX.Element {
-  const router = useRouter();
   const [notes, setNotes] = useState(initialNotes);
   const [searchQuery, setSearchQuery] = useState('');
   const [modalVisible, setModalVisible] = useState(false);

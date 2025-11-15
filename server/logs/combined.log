@@ -1,0 +1,19 @@
+[2025-11-15 11:08:33] [INFO] Server running on http://localhost:4000
+[2025-11-15 11:08:33] [INFO] SQLite DB opened at C:\Users\ArshPathan\Projects\Apps\AureX\server\database\app.db
+[2025-11-15 11:08:34] [INFO] Seeded admin user: admin@system.com (user_id=USR-4d1a2ba0-74d0-4853-8373-654b5aede382). Password=admin123
+[2025-11-15 11:08:34] [INFO] Seeded sample college:
+[2025-11-15 11:08:34] [ERROR] Seed teacher_subject error: SQLITE_CONSTRAINT: FOREIGN KEY constraint failed
+[2025-11-15 11:08:34] [ERROR] Seed student error: SQLITE_CONSTRAINT: FOREIGN KEY constraint failed
+[2025-11-15 11:08:34] [ERROR] Seed student_subject error: SQLITE_CONSTRAINT: FOREIGN KEY constraint failed
+[2025-11-15 11:08:34] [ERROR] Seed mark error: SQLITE_CONSTRAINT: FOREIGN KEY constraint failed
+[2025-11-15 11:08:34] [ERROR] Seed attendance error: SQLITE_CONSTRAINT: FOREIGN KEY constraint failed
+[2025-11-15 11:08:34] [INFO] Seeded sample teacher:
+[2025-11-15 11:08:34] [INFO] Seeded sample class:
+[2025-11-15 11:08:34] [INFO] Seeded sample subject:
+[2025-11-15 11:10:14] [INFO] Server running on http://localhost:4000
+[2025-11-15 11:10:14] [INFO] SQLite DB opened at C:\Users\ArshPathan\Projects\Apps\AureX\server\database\app.db
+[2025-11-15 11:10:14] [INFO] Admin already exists. Skipping seed data.
+[2025-11-15 12:00:04] [INFO] Launching server on port 4000...
+[2025-11-15 12:00:04] [INFO] Server running on http://localhost:4000
+[2025-11-15 12:00:04] [INFO] SQLite DB opened at C:\Users\ArshPathan\Projects\Apps\AureX\server\database\app.db
+[2025-11-15 12:00:04] [INFO] Admin already exists. Skipping seed data.

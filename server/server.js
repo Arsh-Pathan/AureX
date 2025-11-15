@@ -1,28 +1,36 @@
 const express = require("express");
-const bodyParser = require("body-parser");
 const cors = require("cors");
+const logger = require("./utils/logger");
+require("./database/db");
+require("dotenv").config();
 
-const { initDB } = require("./database");
-const { register, login } = require("./auth");
+const authRoutes = require("./routes/auth");
+const collegeRoutes = require("./routes/colleges");
+const classRoutes = require("./routes/classes");
+const subjectRoutes = require("./routes/subjects");
+const studentRoutes = require("./routes/students");
+const teacherRoutes = require("./routes/teachers");
+const marksRoutes = require("./routes/marks");
+const attendanceRoutes = require("./routes/attendance");
+const adminRoutes = require("./routes/admin");
 
 const app = express();
-const PORT = 3000;
 
 app.use(cors());
-app.use(bodyParser.json());
+app.use(express.json());
 
-app.post("/register", async (req, res) => {
-  const result = await register(req.body);
-  res.json(result);
-});
+app.use("/api/auth", authRoutes);
+app.use("/api/colleges", collegeRoutes);
+app.use("/api/classes", classRoutes);
+app.use("/api/subjects", subjectRoutes);
+app.use("/api/students", studentRoutes);
+app.use("/api/teachers", teacherRoutes);
+app.use("/api/marks", marksRoutes);
+app.use("/api/attendance", attendanceRoutes);
+app.use("/api/admin", adminRoutes);
 
-app.post("/login", async (req, res) => {
-  const result = await login(req.body);
-  res.json(result);
-});
-
-initDB().then(() => {
-  app.listen(PORT, () => {      
-    console.log(`AureX-Server running at http://localhost:${PORT}`);
-  });
+const PORT = process.env.PORT || 4000;
+logger.info(`Launching server on port ${PORT}...`);
+app.listen(PORT, () => {
+    logger.info(`Server running on http://localhost:${PORT}`);
 });

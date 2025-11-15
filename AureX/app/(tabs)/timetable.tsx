@@ -2,9 +2,8 @@ import React, { useState, useEffect } from "react";
 import { ScrollView, StyleSheet, Text, View, Platform } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { Ionicons } from '@expo/vector-icons';
-import { useTheme, Theme } from '../../theme/ThemeContext';
+import { useTheme, Theme } from '@/theme/ThemeContext';
 
-// Mock Data
 interface TimetableItem {
     time: string;
     subject: string;
@@ -64,7 +63,7 @@ const TimetableScreen: React.FC = () => {
     return (
         <SafeAreaView style={styles.container}>
             <ScrollView contentContainerStyle={styles.scrollContent}>
-                <Text style={styles.title}>Today's Full Schedule</Text>
+                <Text style={styles.title}>Today&#39;s Full Schedule</Text>
                 <Text style={styles.dateText}>Live updates based on system time</Text>
 
                 <View style={styles.scheduleList}>

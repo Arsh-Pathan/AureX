@@ -1,0 +1,5 @@
+[2025-11-15 11:08:34] [ERROR] Seed teacher_subject error: SQLITE_CONSTRAINT: FOREIGN KEY constraint failed
+[2025-11-15 11:08:34] [ERROR] Seed student error: SQLITE_CONSTRAINT: FOREIGN KEY constraint failed
+[2025-11-15 11:08:34] [ERROR] Seed student_subject error: SQLITE_CONSTRAINT: FOREIGN KEY constraint failed
+[2025-11-15 11:08:34] [ERROR] Seed mark error: SQLITE_CONSTRAINT: FOREIGN KEY constraint failed
+[2025-11-15 11:08:34] [ERROR] Seed attendance error: SQLITE_CONSTRAINT: FOREIGN KEY constraint failed

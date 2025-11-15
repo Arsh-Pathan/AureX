@@ -2,7 +2,7 @@ import { Stack, Redirect } from 'expo-router';
 import React, { useEffect, useState } from 'react';
 import { View, ActivityIndicator, StyleSheet } from 'react-native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import { ThemeProvider, useTheme } from '../theme/ThemeContext'; // Import ThemeProvider
+import { ThemeProvider, useTheme } from '@/theme/ThemeContext'; // Import ThemeProvider
 
 const SessionManager: React.FC = () => {
     const [isLoading, setIsLoading] = useState(true);
@@ -23,7 +23,6 @@ const SessionManager: React.FC = () => {
     }, []);
 
     if (isLoading) {
-        // Fallback style for pre-theme load
         return (
             <View style={sessionStyles.container}>
                 <ActivityIndicator size="large" color="#818CF8" />
@@ -31,7 +30,6 @@ const SessionManager: React.FC = () => {
         );
     }
 
-    // Redirect logic: If authenticated, go to tabs. If not, go to the landing page.
     if (isAuthenticated) {
         return <Redirect href="/dashboard" />;
     } else {

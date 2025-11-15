@@ -1,10 +1,10 @@
 import { useRouter } from "expo-router";
 import React, { useState } from "react";
-import { StyleSheet, Text, TouchableOpacity, View, TextInput, Alert, StyleSheetProperties } from "react-native";
+import { StyleSheet, Text, TouchableOpacity, View, TextInput, Alert } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { Ionicons } from '@expo/vector-icons';
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import { useTheme, Theme } from '../../theme/ThemeContext';
+import { useTheme, Theme } from '@/theme/ThemeContext';
 
 const getStyles = (theme: Theme) => StyleSheet.create({
     container: {
@@ -127,7 +127,7 @@ const LoginScreen: React.FC = () => {
                 </TouchableOpacity>
 
                 <TouchableOpacity onPress={() => router.push('../register')}>
-                    <Text style={styles.linkText}>Don't have an account? Register</Text>
+                    <Text style={styles.linkText}>Don&#39;t have an account? Register</Text>
                 </TouchableOpacity>
             </View>
         </SafeAreaView>
