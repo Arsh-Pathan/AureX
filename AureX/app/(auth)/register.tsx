@@ -1,5 +1,5 @@
-import { useRouter } from "expo-router";
-import React, { useState } from "react";
+import { useRouter } from "expo-router/build/index";
+import { useState } from "react";
 import { 
   StyleSheet, 
   Text, 
@@ -23,33 +23,16 @@ export default function RegisterScreen() {
   const [role, setRole] = useState("student");
 
   const handleRegister = async () => {
-    if (!email || !password || !fullName || !institution || !role) {
-      Alert.alert("Error", "Please fill in all required fields.");
-      return;
-    }
-    
-    router.replace('../(tabs)/dashboard');
-
-    // try {
-    //   const response = await fetch("http://localhost:3000/register", {
-    //     method: "POST",
-    //     headers: {
-    //       "Content-Type": "application/json",
-    //     },
-    //     body: JSON.stringify({ email, password, fullName, phoneNumber, institution, role }),
-    //   });
-
-    //   const result = await response.json();
-
-    //   if (response.ok && typeof result !== 'string') {
-    //     router.replace('../(tabs)/dashboard');
-    //   } else {
-    //     Alert.alert("Registration Failed", result);
-    //   }
-    // } catch (error) {
-    //   console.error("Registration error:", error);
-    //   router.push('/server-down');
+    // if (!email || !password || !fullName || !institution || !role) {
+    //   Alert.alert("Error", "Please fill in all required fields.");
+    //   return;
     // }
+
+    if (role === 'student') {
+      router.replace('../(tabs)/dashboard');
+    } else {
+      router.replace('../(teacher-tabs)/teacher-dashboard');
+    }
   };
 
   return (
@@ -83,7 +66,7 @@ export default function RegisterScreen() {
             <Text style={styles.buttonText}>Register</Text>
           </TouchableOpacity>
 
-          <TouchableOpacity onPress={() => router.push('/login')}>
+          <TouchableOpacity onPress={() => router.push('../login')}>
             <Text style={styles.linkText}>Already have an account? Login</Text>
           </TouchableOpacity>
         </ScrollView>

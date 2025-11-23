@@ -10,7 +10,6 @@ const classRoutes = require("./routes/classes");
 const subjectRoutes = require("./routes/subjects");
 const studentRoutes = require("./routes/students");
 const teacherRoutes = require("./routes/teachers");
-const marksRoutes = require("./routes/marks");
 const attendanceRoutes = require("./routes/attendance");
 const adminRoutes = require("./routes/admin");
 
@@ -25,7 +24,6 @@ app.use("/api/classes", classRoutes);
 app.use("/api/subjects", subjectRoutes);
 app.use("/api/students", studentRoutes);
 app.use("/api/teachers", teacherRoutes);
-app.use("/api/marks", marksRoutes);
 app.use("/api/attendance", attendanceRoutes);
 app.use("/api/admin", adminRoutes);
 

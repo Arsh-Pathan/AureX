@@ -1,50 +1,67 @@
-# Welcome to your Expo app 👋
+# 🚀 AureX - Smart Curriculum & Attendance
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+AureX is a modern solution for educational institutions designed to automate attendance, streamline academic management, and empower students to make the most of their time. It replaces manual, time-consuming processes with a smart, integrated, and secure digital platform.
 
-## Get started
+## ❗ The Problem
 
-1. Install dependencies
+Many educational institutions rely on manual attendance systems that are inefficient and prone to errors. This consumes valuable class time and leads to inaccurate records. Furthermore, students often lack structured guidance during free periods, leading to unproductive use of time and misalignment with their academic goals. There is a clear need for a unified tool that integrates daily schedules, personal planning, and automated tracking to enhance both administrative efficiency and student development.
 
-   ```bash
-   npm install
-   ```
+## ✨ The Solution: AureX
 
-2. Start the app
+AureX addresses these challenges by providing a comprehensive mobile application for students, teachers, and administrators. It digitizes workflows, centralizes academic resources, and provides insightful data to foster a more structured and productive learning environment.
 
-   ```bash
-   npx expo start
-   ```
+### 🌟 Key Features
 
-In the output, you'll find options to open the app in a
+-   **📲 Smart Attendance System**: Utilizes One-Time QR Codes (OTQC) combined with biometric verification (Face ID or fingerprint) for secure, proxy-safe attendance marking.
+-   **📚 Unified Academic Hub**: Provides students with a single platform to access the syllabus, study materials, academic information, and links to free courses.
+-   **📊 Dedicated Dashboards**:
+    -   **Students**: Track attendance, monitor academic progress, and manage personal development activities.
+    -   **Teachers**: Manage records, track student attendance and performance, and handle bulk attendance.
+    -   **Admins**: Oversee institutional data, manage digital records, and gain insights into student engagement.
+-   **🤖 AI-Powered Insights**: Smart dashboards provide quick summaries and performance analysis to support data-driven decision-making for all users.
+-   **📁 Digital Document Management**: A unified platform for storing, sharing, and organizing documents, reducing paperwork and improving efficiency.
+-   **🎯 Productive Free Time**: Helps students manage their free hours productively with access to structured academic and extracurricular information.
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
+## 💻 Technologies Used
 
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
+### 📱 Frontend (AureX App)
 
-## Get a fresh project
+-   **Framework**: React Native with Expo
+-   **Navigation**: React Navigation
+-   **UI**: React Native Gifted Charts, React Native SVG
+-   **Tooling**: TypeScript, ESLint
 
-When you're ready, run:
+### ☁️ Backend (Server)
+
+-   **Framework**: Express.js
+-   **Database**: SQLite
+-   **Authentication**: bcrypt, JSON Web Tokens (JWT)
+-   **Tooling**: Nodemon for development
+
+## 🚀 Getting Started
+
+### ✅ Prerequisites
+
+-   Node.js and npm
+-   Expo CLI (`npm install -g expo-cli`)
+-   Android Studio or Xcode
+
+### ⚙️ Installation and Running
+
+**1. Backend (Server)**
 
 ```bash
-npm run reset-project
+cd Server
+npm install
+npm run dev
 ```
 
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
+**2. Frontend (AureX App)**
 
-## Learn more
+```bash
+cd AureX
+npm install
+npm start
+```
 
-To learn more about developing your project with Expo, look at the following resources:
-
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
-
-## Join the community
-
-Join our community of developers creating universal apps.
-
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+This will start the Metro bundler. You can then run the app on an Android emulator, iOS simulator, or on your physical device using the Expo Go app.

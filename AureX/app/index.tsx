@@ -1,4 +1,4 @@
-import { useRouter } from "expo-router";
+import { useRouter } from "expo-router/build/index";
 import React, { JSX } from "react";
 import { StyleSheet, Text, View, SafeAreaView, TouchableOpacity } from "react-native";
 import { Ionicons } from '@expo/vector-icons';
@@ -7,7 +7,7 @@ export default function LandingScreen(): JSX.Element {
     const router = useRouter();
 
     const goToDashboard = () => {
-        router.push('../(auth)/session');
+        router.push('../(auth)/login');
     };
 
     return (

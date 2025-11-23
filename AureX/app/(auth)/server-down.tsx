@@ -12,7 +12,7 @@ export default function ServerDownScreen() {
       <View style={styles.content}>
         <Ionicons name="cloud-offline-outline" size={80} color="#94A3B8" />
         <Text style={styles.title}>Server Offline</Text>
-        <Text style={styles.subtitle}>We&#39;re having trouble connecting to our servers. Please try again later.</Text>
+        <Text style={styles.subtitle}>We're having trouble connecting to our servers. Please try again later.</Text>
         <TouchableOpacity style={styles.button} onPress={() => router.replace('../login')}>
           <Text style={styles.buttonText}>Retry</Text>
         </TouchableOpacity>
